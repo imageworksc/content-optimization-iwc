@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+# the source draft this page was rebuilt from stays local
+iwc-content-optimization dec2*.html
+_probe*.html

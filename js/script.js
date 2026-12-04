@@ -1,0 +1,37 @@
+/* Website Content Writing Services · ImageWorks Creative
+   Only the behaviour that needs a script: scroll reveals, the ring, and the
+   process steps lighting up. The FAQ is native <details>. The script never
+   sets a style; it only adds classes the stylesheet already describes. */
+'use strict';
+
+(() => {
+  const main = document.getElementById('co-main');
+  if (!main) return;
+
+  // Without IntersectionObserver nothing is hidden: the .co-js hooks in the
+  // stylesheet only apply once this class is on.
+  if (!('IntersectionObserver' in window)) return;
+  main.classList.add('co-js');
+
+  // Sections lift in once, the first time they are a little way on screen.
+  const reveal = new IntersectionObserver((entries, obs) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-in');
+      obs.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+  for (const el of main.querySelectorAll('.co-reveal')) reveal.observe(el);
+
+  // Process: a step's number turns navy as the step reaches the middle of the
+  // screen, and stays on, so the line fills in as the visitor reads down it.
+  const steps = main.querySelectorAll('#co-line > li');
+  const lineObs = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) entry.target.classList.add('is-on');
+    }
+  }, { rootMargin: '0px 0px -45% 0px', threshold: 0 });
+
+  for (const step of steps) lineObs.observe(step);
+})();
