@@ -950,37 +950,46 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 .co-band--cta .co-btn--ghost { min-height: 58px; }
 
 
-/* 6. FAQ: closed rows are hairlines, the open one lifts into a card
+/* 6. FAQ — as the Dec 2 draft set it: group titles in navy, closed rows are
+   hairlines, the open one lifts into a card. The motion is Custom Web
+   Design's: the height eases open, the answer settles in, one at a time.
    ========================================================================== */
-.co-faq { width: 100%; max-width: 860px; margin: clamp(40px, 4vw, 56px) auto 0; }
+.co-faq { width: 100%; max-width: 860px; margin: clamp(36px, 4vw, 50px) auto 0; }
 .co-faq__group {
-  margin: 52px 0 14px;
-  font-size: var(--co-label);
+  margin: 48px 0 14px;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--co-green-ink);
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  color: var(--co-navy);
 }
 .co-faq__group:first-child { margin-top: 0; }
 .co-faq details {
   border-top: 1px solid rgba(20, 60, 102, .14);
   border-radius: var(--co-r);
-  transition: background-color .3s var(--co-ease), box-shadow .3s var(--co-ease), border-color .2s var(--co-ease);
+  transition: background .3s var(--co-ease), box-shadow .3s var(--co-ease), border-color .2s var(--co-ease);
 }
-.co-faq details:has(+ .co-faq__group),
-.co-faq details:last-child { border-bottom: 1px solid rgba(20, 60, 102, .14); }
-.co-faq details[open] { background: #fff; box-shadow: var(--co-shadow-card); border-color: transparent; }
+.co-faq details:last-child,
+.co-faq details:has(+ .co-faq__group) { border-bottom: 1px solid rgba(20, 60, 102, .14); }
+.co-faq details[open] {
+  background: linear-gradient(180deg, #fff, #fcfdff);
+  box-shadow: var(--co-shadow-card);
+  border-top-color: transparent;
+}
+/* only the rules touching the open card go, so the list keeps its closing edge */
 .co-faq details[open] + details { border-top-color: transparent; }
+.co-faq details[open]:last-child,
+.co-faq details[open]:has(+ .co-faq__group) { border-bottom-color: transparent; }
 .co-faq summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 66px;
+  min-height: 64px;
   padding: 18px 8px;
   list-style: none;
   cursor: pointer;
-  font-size: var(--co-body-size);
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.4;
   color: var(--co-navy);
@@ -988,7 +997,7 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 }
 .co-faq summary::-webkit-details-marker { display: none; }
 .co-faq summary:hover { color: var(--co-blue); }
-.co-faq details[open] summary { padding-inline: 28px; color: var(--co-blue); }
+.co-faq details[open] summary { padding-inline: 26px; color: var(--co-blue); }
 .co-fx {
   display: grid;
   place-items: center;
@@ -1002,12 +1011,40 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   transition: transform .35s var(--co-ease), background-color .25s var(--co-ease), border-color .25s var(--co-ease), color .25s var(--co-ease);
 }
 .co-faq summary:hover .co-fx { border-color: var(--co-green); background: var(--co-tint-green); }
-.co-faq details[open] .co-fx { transform: rotate(45deg); border-color: var(--co-green); background: var(--co-green); color: #fff; }
-.co-faq__body { padding: 0 28px 28px; }
-.co-faq__body p { font-size: var(--co-body-size); line-height: 1.75; color: var(--co-muted); max-width: 68ch; }
+.co-faq details[open] .co-fx { transform: rotate(45deg); background: var(--co-green); border-color: var(--co-green); color: #143c1f; }
+.co-faq__body { padding: 0 26px 26px; }
+.co-faq__body p { font-size: 18px; line-height: 1.75; color: var(--co-muted); max-width: 68ch; }
+
+/* The answer settles in wherever it opens, with or without the height
+   transition below. */
 .co-faq details[open] .co-faq__body { animation: co-faq-in .42s var(--co-ease) both; }
 @keyframes co-faq-in { from { opacity: 0; transform: translateY(-7px); } }
-.co-link--inline { font-weight: 800; }
+
+/* Smooth height where the browser supports it, a clean snap where it
+   doesn't. No JS either way. */
+@supports (interpolate-size: allow-keywords) {
+  #co-main { interpolate-size: allow-keywords; }
+  .co-faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size .34s var(--co-ease), content-visibility .34s allow-discrete;
+    transition-behavior: allow-discrete;
+  }
+  .co-faq details[open]::details-content { block-size: auto; }
+}
+
+.co-faq-more { margin: 32px auto 0; max-width: 860px; text-align: center; font-size: 18px; line-height: 1.6; color: var(--co-ink); }
+.co-in-link {
+  color: var(--co-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color .2s var(--co-ease);
+}
+.co-in-link:hover,
+.co-in-link:focus { color: var(--co-navy); text-decoration-color: var(--co-green); }
+.co-in-link--tel { color: var(--co-navy); font-weight: 800; white-space: nowrap; }
 
 
 /* 7. Reveal: only once the script is running, so nothing hides without it
