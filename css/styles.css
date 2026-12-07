@@ -427,13 +427,13 @@ body:has(#co-main) { margin: 0; background: #fff; }
 }
 @keyframes co-in { from { opacity: 0; transform: translateY(14px); } }
 
-/* ---------- the graphic: a page rewritten, then found ---------- */
+/* ---------- the graphic: a rewrite, then found ---------- */
 .co-art {
   position: relative;
   width: 100%;
-  max-width: 460px;
+  max-width: 470px;
   margin-left: auto;
-  padding-bottom: 54px;
+  padding-bottom: 92px;
 }
 .co-doc {
   overflow: hidden;
@@ -462,7 +462,7 @@ body:has(#co-main) { margin: 0; background: #fff; }
   line-height: 1.4;
   color: var(--co-green-ink);
 }
-.co-doc__body { position: relative; padding: 24px 26px 76px; }
+.co-doc__body { position: relative; padding: 24px 26px 104px; }
 .co-doc__label {
   font-size: 11px;
   font-weight: 800;
@@ -471,86 +471,83 @@ body:has(#co-main) { margin: 0; background: #fff; }
   text-transform: uppercase;
   color: var(--co-faint);
 }
-/* the headline is written in over the grey bar it replaces */
-.co-doc__head { position: relative; margin-top: 14px; min-height: 52px; }
-.co-doc__ghost {
+/* the editor's note, pinned in the margin by the label */
+.co-note {
   position: absolute;
-  left: 0;
-  top: 6px;
-  width: 82%;
-  height: 14px;
-  border-radius: var(--co-r);
-  background: #dbe4ef;
-  opacity: 0;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  background: var(--co-navy);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(10, 44, 77, .25);
 }
-.co-doc__title {
-  display: block;
-  max-width: 17ch;
-  font-size: 22px;
+.co-note svg { color: var(--co-green); }
+/* the generic line, struck out */
+.co-edit__old {
+  position: relative;
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #9aa8b8;
+}
+.co-edit__old::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #e5484d;
+  transform-origin: left;
+}
+/* the specific one, written in */
+.co-edit__new {
+  margin-top: 8px;
+  max-width: 19ch;
+  font-size: 23px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -.02em;
   color: var(--co-navy);
 }
-.co-doc__line {
-  position: relative;
-  display: block;
-  height: 8px;
-  margin-top: 12px;
-  overflow: hidden;
-  border-radius: var(--co-r);
-  background: #c9d8ea;
-}
-.co-doc__line--1 { margin-top: 18px; }
-.co-doc__line--2 { width: 88%; }
-.co-doc__line--3 { width: 62%; }
-/* the green sweep that reworks each line */
-.co-doc__line::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--co-green);
-  transform: scaleX(0);
-  transform-origin: left;
-}
+.co-doc__copy { margin-top: 12px; max-width: 36ch; font-size: 14px; line-height: 1.55; color: var(--co-muted); }
 .co-doc__cta {
   display: inline-block;
-  margin-top: 22px;
-  padding: 8px 16px;
+  margin-top: 18px;
+  padding: 9px 16px;
   border-radius: var(--co-r);
   background: var(--co-green);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .04em;
+  letter-spacing: .03em;
   color: #fff;
-}
-.co-doc__pen {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--co-navy);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(10, 44, 77, .3);
-  opacity: 0;
 }
 
-.co-found {
+/* the page, found: a search result whose title is the new headline */
+.co-result {
   position: absolute;
-  right: -18px;
+  right: -22px;
   bottom: 0;
-  width: 78%;
+  width: 84%;
   padding: 16px 18px 18px;
   border-radius: var(--co-r);
   border-top: 3px solid var(--co-green);
   background: #fff;
   box-shadow: var(--co-shadow-card);
 }
-.co-found__set { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.co-result__url { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--co-green-ink); }
+.co-result__title { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--co-blue); }
+.co-found__set { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .co-found__set li {
   display: inline-flex;
   align-items: center;
@@ -572,65 +569,47 @@ body:has(#co-main) { margin: 0; background: #fff; }
   color: #fff;
 }
 
-/* On a ten-second round. Without motion everything above simply shows as the
-   finished page. */
+/* On a ten-second round. Without motion everything above simply shows as
+   the finished rewrite. */
 @media (prefers-reduced-motion: no-preference) {
-  .co-doc__ghost { animation: co-ghost 10s var(--co-ease) infinite; }
-  .co-doc__title { animation: co-write 10s steps(36, end) infinite; }
-  .co-doc__line { animation: co-line-ink 10s var(--co-ease) infinite; }
-  .co-doc__line::after { animation: co-sweep-1 10s var(--co-ease) infinite; }
-  .co-doc__line--2::after { animation-name: co-sweep-2; }
-  .co-doc__line--3::after { animation-name: co-sweep-3; }
+  .co-edit__old { animation: co-old 10s var(--co-ease) infinite; }
+  .co-edit__old::after { animation: co-strike 10s var(--co-ease) infinite; }
+  .co-edit__new { animation: co-write 10s steps(30, end) infinite; }
+  .co-note { animation: co-note 10s var(--co-ease) infinite; }
   .co-doc__cta { animation: co-cta 10s var(--co-ease) infinite; }
-  .co-doc__pen { animation: co-pen 10s cubic-bezier(.45, 0, .25, 1) infinite; }
-  .co-found { animation: co-found 10s var(--co-ease) infinite; }
+  .co-result { animation: co-result 10s var(--co-ease) infinite; }
   .co-found__set li { animation: co-chip-1 10s var(--co-ease) infinite; }
   .co-found__set li:nth-child(2) { animation-name: co-chip-2; }
   .co-found__set li:nth-child(3) { animation-name: co-chip-3; }
   .co-art:hover * { animation-play-state: paused; }
 }
-/* 1 · the grey bar, then the headline written over it */
-@keyframes co-ghost { 0%, 4% { opacity: 1; } 10%, 94% { opacity: 0; } 100% { opacity: 1; } }
+/* 1 · the generic line is struck out and steps back */
+@keyframes co-old { 0%, 12% { color: var(--co-body); } 18%, 94% { color: #9aa8b8; } 100% { color: var(--co-body); } }
+@keyframes co-strike { 0%, 5% { transform: scaleX(0); } 14%, 94% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+/* 2 · the specific headline is written in */
 @keyframes co-write {
-  0%, 8%    { clip-path: inset(0 100% 0 0); }
-  30%, 94%  { clip-path: inset(0 0 0 0); }
+  0%, 16%   { clip-path: inset(0 100% 0 0); }
+  40%, 94%  { clip-path: inset(0 0 0 0); }
   100%      { clip-path: inset(0 100% 0 0); }
 }
-/* 2 · each line swept green, settling to the blue of a finished line */
-@keyframes co-line-ink { 0%, 30% { background: #dbe4ef; } 52%, 94% { background: #b7cde6; } 100% { background: #dbe4ef; } }
-@keyframes co-sweep-1 { 0%, 32% { transform: scaleX(0); transform-origin: left; } 38% { transform: scaleX(1); transform-origin: left; } 39% { transform-origin: right; } 44%, 100% { transform: scaleX(0); transform-origin: right; } }
-@keyframes co-sweep-2 { 0%, 38% { transform: scaleX(0); transform-origin: left; } 44% { transform: scaleX(1); transform-origin: left; } 45% { transform-origin: right; } 50%, 100% { transform: scaleX(0); transform-origin: right; } }
-@keyframes co-sweep-3 { 0%, 44% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 51% { transform-origin: right; } 56%, 100% { transform: scaleX(0); transform-origin: right; } }
-/* the pen follows the work: headline, the three lines, then the call */
-@keyframes co-pen {
-  0%, 6%    { opacity: 0; transform: translate(10px, 56px); }
-  9%        { opacity: 1; transform: translate(10px, 56px); }
-  30%       { transform: translate(250px, 56px); }
-  33%       { transform: translate(20px, 109px); }
-  38%       { transform: translate(380px, 109px); }
-  44%       { transform: translate(340px, 129px); }
-  50%       { transform: translate(230px, 149px); }
-  56%, 58%  { opacity: 1; transform: translate(60px, 193px); }
-  60%       { transform: translate(60px, 193px) scale(.86); }
-  62%       { opacity: 1; transform: translate(60px, 193px); }
-  68%, 100% { opacity: 0; transform: translate(110px, 220px); }
-}
-/* 3 · the call lands */
+/* 3 · the editor's note */
+@keyframes co-note { 0%, 40% { opacity: 0; transform: translateY(-6px) scale(.9); } 45%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* 4 · the call lands */
 @keyframes co-cta {
-  0%, 56%  { opacity: .25; transform: scale(.94); filter: grayscale(1); }
-  62%      { opacity: 1; transform: scale(1.08); filter: none; }
-  66%, 94% { opacity: 1; transform: scale(1); filter: none; }
-  100%     { opacity: .25; transform: scale(.94); filter: grayscale(1); }
+  0%, 46%  { opacity: .3; transform: scale(.94); filter: grayscale(1); }
+  52%      { opacity: 1; transform: scale(1.08); filter: none; }
+  56%, 94% { opacity: 1; transform: scale(1); filter: none; }
+  100%     { opacity: .3; transform: scale(.94); filter: grayscale(1); }
 }
-/* 4 · found: the card lifts in and each place ticks in turn */
-@keyframes co-found {
-  0%, 62%  { opacity: 0; transform: translateY(14px); }
-  68%, 95% { opacity: 1; transform: none; }
+/* 5 · found: the result lifts in and each place ticks in turn */
+@keyframes co-result {
+  0%, 58%  { opacity: 0; transform: translateY(14px); }
+  64%, 95% { opacity: 1; transform: none; }
   100%     { opacity: 0; transform: translateY(14px); }
 }
-@keyframes co-chip-1 { 0%, 68% { opacity: 0; transform: scale(.7); } 72% { opacity: 1; transform: scale(1.08); } 75%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes co-chip-2 { 0%, 72% { opacity: 0; transform: scale(.7); } 76% { opacity: 1; transform: scale(1.08); } 79%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes co-chip-3 { 0%, 76% { opacity: 0; transform: scale(.7); } 80% { opacity: 1; transform: scale(1.08); } 83%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes co-chip-1 { 0%, 66% { opacity: 0; transform: scale(.7); } 70% { opacity: 1; transform: scale(1.08); } 73%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes co-chip-2 { 0%, 70% { opacity: 0; transform: scale(.7); } 74% { opacity: 1; transform: scale(1.08); } 77%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes co-chip-3 { 0%, 74% { opacity: 0; transform: scale(.7); } 78% { opacity: 1; transform: scale(1.08); } 81%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 
 /* 5. Sections
@@ -1117,7 +1096,7 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   .co-split,
   .co-diff { grid-template-columns: minmax(0, 1fr); }
   .co-art { margin-inline: 0; max-width: 440px; }
-  .co-found { right: 0; }
+  .co-result { right: 0; }
   .co-pillars { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
   .co-exp { grid-template-columns: minmax(0, 1fr); }
   .co-ring { justify-self: start; }
@@ -1140,9 +1119,10 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   /* On a phone the three chips wrap to two rows, so the card is too tall to
      overlap the page without covering its call: it steps down below it. */
   .co-art { padding-bottom: 0; }
-  .co-doc__body { padding: 20px 20px 48px; }
-  .co-doc__title { font-size: 19px; }
-  .co-found { position: relative; right: auto; width: 90%; margin: -24px 0 0 auto; }
+  .co-doc__body { padding: 22px 20px 48px; }
+  .co-edit__old { font-size: 12.5px; }
+  .co-edit__new { font-size: 20px; }
+  .co-result { position: relative; right: auto; width: 92%; margin: -24px 0 0 auto; }
   .co-line::before { left: 17px; }
   #co-main .co-line > li { grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
   .co-line h3 { font-size: 18px; }
@@ -1155,7 +1135,6 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 
 /* the pen's path is measured on the full-size card; on a phone it is noise */
 @media (max-width: 480px) {
-  .co-doc__pen { display: none; }
 }
 
 /* Above 2200px the layout scales up with zoom so it keeps its proportions on
