@@ -785,25 +785,26 @@ body:has(#co-main) { margin: 0; background: #fff; }
 .co-diff__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .co-band--deep .co-inline-cta__text { color: #fff; }
 
-/* ---------- process: six steps in a 3 x 2 grid, numbers joined by a hairline,
-   the rule and the call underneath ---------- */
-.co-line {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(40px, 4vw, 56px) clamp(32px, 3.5vw, 56px);
-  margin-top: clamp(40px, 4.5vw, 56px);
-}
-#co-main .co-line > li { position: relative; }
-/* the connector runs from a number to the next one in the same row */
-#co-main .co-line > li:not(:nth-child(3n))::after {
+/* ---------- process: Try Before You Buy's numbered line, each step a
+   disclosure that opens like the FAQ ---------- */
+.co-line { position: relative; max-width: 880px; margin-top: clamp(36px, 4vw, 48px); }
+.co-line::before {
   content: '';
   position: absolute;
+  left: 19px;
   top: 20px;
-  left: 56px;
-  right: calc(-1 * clamp(32px, 3.5vw, 56px) + 16px);
-  height: 1.5px;
+  bottom: 30px;
+  width: 1.5px;
   background: var(--co-border-hover);
 }
+#co-main .co-line > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 22px;
+  padding-bottom: 12px;
+}
+#co-main .co-line > li:last-child { padding-bottom: 0; }
 .co-n {
   position: relative;
   z-index: 1;
@@ -811,6 +812,7 @@ body:has(#co-main) { margin: 0; background: #fff; }
   place-items: center;
   width: 40px;
   height: 40px;
+  margin-top: 8px;
   border: 1.5px solid var(--co-border-hover);
   border-radius: 50%;
   background: #fff;
@@ -819,11 +821,31 @@ body:has(#co-main) { margin: 0; background: #fff; }
   color: var(--co-navy);
   transition: background-color .35s var(--co-ease), border-color .35s var(--co-ease), color .35s var(--co-ease);
 }
-.co-line h3 { margin: 22px 0 10px; font-size: 20px; line-height: 1.35; }
-.co-line p { font-size: var(--co-body-size); line-height: 1.65; color: var(--co-body); }
-.co-line p + p { margin-top: 10px; }
 .co-line > li.is-on .co-n { background: var(--co-navy); border-color: var(--co-navy); color: #fff; }
 .co-line > li:last-child.is-on .co-n { background: var(--co-green); border-color: var(--co-green); }
+.co-line details { border-bottom: 1px solid var(--co-border); }
+.co-line > li:last-child details { border-bottom: 0; }
+.co-line summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+  padding: 8px 0 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.co-line summary::-webkit-details-marker { display: none; }
+.co-line summary:focus-visible { outline: 2px solid var(--co-blue); outline-offset: 4px; }
+.co-line h3 { margin: 0; font-size: 20px; line-height: 1.35; transition: color .25s var(--co-ease); }
+.co-line summary:hover h3,
+.co-line details[open] h3 { color: var(--co-blue); }
+.co-line summary:hover .co-fx { border-color: var(--co-green); background: var(--co-tint-green); }
+.co-line details[open] .co-fx { transform: rotate(45deg); background: var(--co-green); border-color: var(--co-green); color: #143c1f; }
+.co-step__body { padding: 0 56px 22px 0; }
+.co-line p { font-size: var(--co-body-size); line-height: 1.65; color: var(--co-body); max-width: 64ch; }
+.co-line p + p { margin-top: 10px; }
+.co-line details[open] .co-step__body { animation: co-faq-in .42s var(--co-ease) both; }
 
 .co-how__foot {
   display: flex;
@@ -1019,13 +1041,15 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
    doesn't. No JS either way. */
 @supports (interpolate-size: allow-keywords) {
   #co-main { interpolate-size: allow-keywords; }
-  .co-faq details::details-content {
+  .co-faq details::details-content,
+  .co-line details::details-content {
     block-size: 0;
     overflow: hidden;
     transition: block-size .34s var(--co-ease), content-visibility .34s allow-discrete;
     transition-behavior: allow-discrete;
   }
-  .co-faq details[open]::details-content { block-size: auto; }
+  .co-faq details[open]::details-content,
+  .co-line details[open]::details-content { block-size: auto; }
 }
 
 .co-faq-more { margin: 32px auto 0; max-width: 860px; text-align: center; font-size: 18px; line-height: 1.6; color: var(--co-ink); }
@@ -1056,8 +1080,6 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 }
 
 @media (max-width: 960px) {
-  .co-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #co-main .co-line > li::after { content: none; }
   .co-hero__grid,
   .co-split,
   .co-diff { grid-template-columns: minmax(0, 1fr); }
@@ -1091,10 +1113,10 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   .co-doc__body { padding: 20px 20px 48px; }
   .co-doc__title { font-size: 19px; }
   .co-found { position: relative; right: auto; width: 90%; margin: -24px 0 0 auto; }
-  .co-line { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  #co-main .co-line > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; }
-  #co-main .co-line > li:not(:last-child)::after { content: ''; position: absolute; background: var(--co-border-hover); left: 17px; right: auto; top: 44px; bottom: -28px; width: 1.5px; height: auto; }
-  .co-line h3 { margin-top: 4px; }
+  .co-line::before { left: 17px; }
+  #co-main .co-line > li { grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
+  .co-line h3 { font-size: 18px; }
+  .co-step__body { padding-right: 0; }
   .co-n { width: 36px; height: 36px; font-size: 14px; }
   .co-faq summary { padding: 18px 4px; font-size: 17px; }
   .co-faq details[open] summary { padding-inline: 18px; }

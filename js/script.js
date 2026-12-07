@@ -15,7 +15,7 @@
   // closes another and the page can shift under the reader. After an item
   // settles, bring it back into view if it ended up above the top edge or
   // past the fold. Only an open the reader asked for is followed.
-  for (const item of main.querySelectorAll('[data-accordion] > details')) {
+  for (const item of main.querySelectorAll('[data-accordion] details')) {
     let asked = false;
     item.querySelector('summary')?.addEventListener('click', () => { asked = true; });
 
