@@ -722,14 +722,13 @@ body:has(#co-main) { margin: 0; background: #fff; }
 
 .co-offer-foot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
   margin-top: 36px;
 }
 .co-offer-foot__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.co-offer-foot__more { font-size: var(--co-body-size); font-weight: 600; color: var(--co-body); max-width: 38ch; }
+.co-offer-foot__more { font-size: var(--co-body-size); font-weight: 600; color: var(--co-body); max-width: 62ch; }
 .co-offer-foot__more .co-link { white-space: nowrap; }
 
 /* ---------- the difference: on the deep band ---------- */
@@ -1084,7 +1083,6 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   #co-main .co-facts li,
   #co-main .co-facts li + li { padding: 18px 0; padding-left: 0; border-left: 0; }
   #co-main .co-facts li + li { border-top: 1px solid var(--co-border); }
-  .co-offer-foot { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 600px) {
