@@ -785,31 +785,25 @@ body:has(#co-main) { margin: 0; background: #fff; }
 .co-diff__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .co-band--deep .co-inline-cta__text { color: #fff; }
 
-/* ---------- process: Try Before You Buy's numbered line, the rule beside it ---------- */
-.co-how {
+/* ---------- process: six steps in a 3 x 2 grid, numbers joined by a hairline,
+   the rule and the call underneath ---------- */
+.co-line {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-  gap: clamp(40px, 6vw, 88px);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(40px, 4vw, 56px) clamp(32px, 3.5vw, 56px);
+  margin-top: clamp(40px, 4.5vw, 56px);
 }
-.co-line { position: relative; margin-top: clamp(36px, 4vw, 48px); }
-.co-line::before {
+#co-main .co-line > li { position: relative; }
+/* the connector runs from a number to the next one in the same row */
+#co-main .co-line > li:not(:nth-child(3n))::after {
   content: '';
   position: absolute;
-  left: 19px;
   top: 20px;
-  bottom: 40px;
-  width: 1.5px;
+  left: 56px;
+  right: calc(-1 * clamp(32px, 3.5vw, 56px) + 16px);
+  height: 1.5px;
   background: var(--co-border-hover);
 }
-#co-main .co-line > li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 22px;
-  padding-bottom: 36px;
-}
-#co-main .co-line > li:last-child { padding-bottom: 0; }
 .co-n {
   position: relative;
   z-index: 1;
@@ -823,20 +817,20 @@ body:has(#co-main) { margin: 0; background: #fff; }
   font-size: 15px;
   font-weight: 800;
   color: var(--co-navy);
-  transition: background-color .35s var(--co-ease), border-color .35s var(--co-ease), color .35s var(--co-ease), transform .35s var(--co-ease);
+  transition: background-color .35s var(--co-ease), border-color .35s var(--co-ease), color .35s var(--co-ease);
 }
-.co-line h3 { margin: 6px 0 8px; font-size: 20px; line-height: 1.35; }
-.co-line p { font-size: var(--co-body-size); line-height: 1.65; color: var(--co-body); max-width: 60ch; }
+.co-line h3 { margin: 22px 0 10px; font-size: 20px; line-height: 1.35; }
+.co-line p { font-size: var(--co-body-size); line-height: 1.65; color: var(--co-body); }
 .co-line p + p { margin-top: 10px; }
 .co-line > li.is-on .co-n { background: var(--co-navy); border-color: var(--co-navy); color: #fff; }
 .co-line > li:last-child.is-on .co-n { background: var(--co-green); border-color: var(--co-green); }
 
-.co-how__side { position: sticky; top: 40px; padding-top: clamp(84px, 9vw, 120px); }
-/* The rule as a pull quote beside the steps, the way the custom web page
-   sets its .cms-punch: a green bar, no box. */
-.co-rule {
-  padding: 4px 0 4px clamp(22px, 2.4vw, 32px);
-  border-left: 3px solid var(--co-green);
+.co-how__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: clamp(48px, 5.5vw, 72px);
 }
 .co-rule__text {
   font-size: clamp(21px, 1.9vw, 25px);
@@ -844,9 +838,9 @@ body:has(#co-main) { margin: 0; background: #fff; }
   line-height: 1.32;
   letter-spacing: -.02em;
   color: var(--co-navy);
+  max-width: 36ch;
 }
 .co-rule__text em { font-style: normal; color: var(--co-green-ink); }
-.co-rule .co-btn { margin-top: 28px; }
 
 /* ---------- pillars: three columns under one rule ----------
    No boxes: a navy rule runs across the top, hairlines part the columns, and
@@ -1059,11 +1053,11 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 /* 8. Responsive and large screens
    ========================================================================== */
 @media (max-width: 1080px) {
-  .co-how { grid-template-columns: minmax(0, 1fr); }
-  .co-how__side { position: static; max-width: 640px; }
 }
 
 @media (max-width: 960px) {
+  .co-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #co-main .co-line > li::after { content: none; }
   .co-hero__grid,
   .co-split,
   .co-diff { grid-template-columns: minmax(0, 1fr); }
@@ -1073,7 +1067,6 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   .co-pillar { padding-inline: 0; padding-bottom: 28px; }
   #co-main .co-pillar + .co-pillar { border-left: 0; border-top: 1px solid rgba(20, 60, 102, .14); }
   .co-pillar + .co-pillar::before { top: -1px; }
-  .co-how__side { padding-top: 0; }
   .co-exp { grid-template-columns: minmax(0, 1fr); }
   .co-ring { justify-self: start; }
 }
@@ -1098,8 +1091,10 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   .co-doc__body { padding: 20px 20px 48px; }
   .co-doc__title { font-size: 19px; }
   .co-found { position: relative; right: auto; width: 90%; margin: -24px 0 0 auto; }
-  .co-line::before { left: 17px; }
-  #co-main .co-line > li { grid-template-columns: 36px minmax(0, 1fr); gap: 16px; }
+  .co-line { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #co-main .co-line > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; }
+  #co-main .co-line > li:not(:last-child)::after { content: ''; position: absolute; background: var(--co-border-hover); left: 17px; right: auto; top: 44px; bottom: -28px; width: 1.5px; height: auto; }
+  .co-line h3 { margin-top: 4px; }
   .co-n { width: 36px; height: 36px; font-size: 14px; }
   .co-faq summary { padding: 18px 4px; font-size: 17px; }
   .co-faq details[open] summary { padding-inline: 18px; }
