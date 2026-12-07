@@ -734,7 +734,7 @@ body:has(#co-main) { margin: 0; background: #fff; }
 /* ---------- the difference: on the deep band ---------- */
 .co-diff {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: clamp(36px, 5vw, 80px);
   align-items: center;
 }
