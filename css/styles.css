@@ -868,7 +868,8 @@ body:has(#co-main) { margin: 0; background: #fff; }
 .co-rule__text em { font-style: normal; color: var(--co-green-ink); }
 @media (min-width: 961px) { .co-rule__text em { display: block; } }
 /* the process band reads a little slimmer */
-#process { padding-block: clamp(56px, 6vw, 80px); }
+#process,
+#pillars { padding-block: clamp(56px, 6vw, 80px); }
 
 /* ---------- pillars: three cards, the Custom Web Design recipe ----------
    White to cool white, the card shadow, 2px corners. Equal heights, the link
@@ -924,7 +925,6 @@ a.co-pillar:focus-visible::after,
 }
 a.co-pillar:hover .co-pillar__icon { background: var(--co-navy); color: #fff; transform: scale(1.08); }
 .co-pillar--here .co-pillar__icon { background: var(--co-green); color: #143c1f; }
-.co-pillar__num { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: rgba(20, 60, 102, .1); }
 .co-pillar__name { display: block; margin-top: 24px; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -.015em; color: var(--co-navy); }
 .co-pillar__desc { display: block; margin: 12px 0 24px; font-size: var(--co-body-size); line-height: 1.7; color: var(--co-muted); }
 .co-pillar__more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-size: var(--co-small); font-weight: 700; color: var(--co-blue); }
