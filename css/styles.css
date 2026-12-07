@@ -805,6 +805,8 @@ body:has(#co-main) { margin: 0; background: #fff; }
   padding-bottom: 12px;
 }
 #co-main .co-line > li:last-child { padding-bottom: 0; }
+/* the line stops at the last number, even with that step open */
+#co-main .co-line > li:last-child::before { content: ''; position: absolute; left: 0; top: 48px; bottom: 0; width: 40px; background: #fff; }
 .co-n {
   position: relative;
   z-index: 1;
@@ -852,17 +854,21 @@ body:has(#co-main) { margin: 0; background: #fff; }
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
-  margin-top: clamp(48px, 5.5vw, 72px);
+  margin-top: clamp(32px, 3.5vw, 44px);
 }
+/* Set like the difference band's quote: same size and weight, the second
+   sentence on its own line on desktop */
 .co-rule__text {
-  font-size: clamp(21px, 1.9vw, 25px);
-  font-weight: 800;
-  line-height: 1.32;
-  letter-spacing: -.02em;
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.01em;
   color: var(--co-navy);
-  max-width: 36ch;
 }
 .co-rule__text em { font-style: normal; color: var(--co-green-ink); }
+@media (min-width: 961px) { .co-rule__text em { display: block; } }
+/* the process band reads a little slimmer */
+#process { padding-block: clamp(56px, 6vw, 80px); }
 
 /* ---------- pillars: three columns under one rule ----------
    No boxes: a navy rule runs across the top, hairlines part the columns, and
