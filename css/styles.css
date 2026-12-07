@@ -790,7 +790,9 @@ body:has(#co-main) { margin: 0; background: #fff; }
 
 /* ---------- process: Try Before You Buy's numbered line, each step a
    disclosure that opens like the FAQ ---------- */
-.co-line { position: relative; max-width: 880px; margin-top: clamp(36px, 4vw, 48px); }
+/* the whole section reads in a 720px column, centred */
+.co-how { max-width: calc(720px + 2 * var(--co-gutter)); }
+.co-line { position: relative; margin-top: clamp(36px, 4vw, 48px); }
 .co-line::before {
   content: '';
   position: absolute;
