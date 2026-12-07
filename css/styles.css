@@ -740,7 +740,8 @@ body:has(#co-main) { margin: 0; background: #fff; }
 }
 /* The flags straight on the deep ground: no white card, hairlines in white */
 .co-flags-head { font-size: var(--co-body-size); font-weight: 800; line-height: 1.45; color: #fff; max-width: 40ch; }
-.co-flags { margin-top: 16px; border-top: 1px solid var(--co-on-dark-line); }
+.co-flags { margin-top: 4px; }
+#co-main .co-flags li:last-child { border-bottom: 0; }
 .co-flags li {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
@@ -778,6 +779,7 @@ body:has(#co-main) { margin: 0; background: #fff; }
   max-width: 30ch;
 }
 .co-quote em { font-style: normal; color: var(--co-green); }
+@media (min-width: 961px) { .co-quote em { display: block; } }
 .co-diff__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .co-band--deep .co-inline-cta__text { color: #fff; }
 
