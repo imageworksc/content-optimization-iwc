@@ -19,12 +19,13 @@ system of the latest IWC pages:
 ```
 index.html        Page markup (no inline styles or scripts)
 css/styles.css    Every rule on the page
-js/script.js      Scroll reveals, the ring, the process steps lighting up
+js/script.js      Scroll reveals, the process numbers lighting up, accordion scroll
 fonts/            Plus Jakarta Sans (latin subset, variable) — no external requests
 ```
 
-The FAQ is native `<details>`; it needs no script. Without JavaScript, or with
-reduced motion on, everything simply shows.
+The process steps and the FAQ are native `<details>` accordions; they work
+without a script (the script only keeps an opened item in view). Without
+JavaScript, or with reduced motion on, everything simply shows.
 
 ## Running inside Drupal
 
