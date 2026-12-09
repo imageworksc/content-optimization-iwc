@@ -397,6 +397,14 @@ body:has(#co-main) { margin: 0; background: #fff; }
   margin-top: 8px;
 }
 
+/* On a desktop the second call sits beside the button, its title level
+   with the button's label; stacked layouts keep it underneath. */
+@media (min-width: 961px) {
+  .co-hero__cta { flex-wrap: nowrap; align-items: flex-start; }
+  .co-hero__cta .co-btn { flex: none; }
+  .co-sample { flex: 1 1 auto; min-width: 0; padding-top: 14px; }
+}
+
 /* the second call: a titled link with a note under it */
 .co-sample {
   display: flex;
