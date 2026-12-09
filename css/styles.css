@@ -404,10 +404,71 @@ body:has(#co-main) { margin: 0; background: #fff; }
   gap: 12px 14px;
   margin-top: 8px;
 }
-.co-hero__note { max-width: 36ch; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--co-muted); }
 @media (min-width: 961px) {
   .co-hero__cta { grid-template-columns: auto auto; }
-  .co-hero__note { grid-column: 2; }
+}
+
+/* the asterisk on "Sample" and the note it opens */
+.co-ast { margin-left: 2px; font-size: .9em; font-weight: 800; line-height: 0; color: var(--co-green-ink); vertical-align: super; }
+.co-btn--outline:hover .co-ast { color: var(--co-green); }
+.co-pop-wrap { position: relative; display: inline-flex; flex-direction: column; }
+.co-pop {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 5;
+  width: 280px;
+  padding: 14px 16px;
+  border-radius: var(--co-r);
+  background: var(--co-navy);
+  box-shadow: 0 12px 28px rgba(10, 44, 77, .28);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .25s var(--co-ease), transform .25s var(--co-ease), visibility 0s linear .25s;
+  pointer-events: none;
+}
+.co-pop::before { content: '* '; font-weight: 800; color: var(--co-green); }
+/* the little pointer up to the button */
+.co-pop::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 28px;
+  width: 12px;
+  height: 12px;
+  background: var(--co-navy);
+  transform: rotate(45deg);
+}
+.co-pop-wrap:hover .co-pop,
+.co-pop-wrap:focus-within .co-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+/* touch screens have no hover: the note simply sits under the button */
+@media (hover: none) {
+  .co-pop {
+    position: static;
+    width: auto;
+    max-width: 36ch;
+    margin-top: 10px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 15px;
+    color: var(--co-muted);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .co-pop::before { color: var(--co-green-ink); }
+  .co-pop::after { content: none; }
 }
 
 /* Staged entrance, the home's: each block lifts in on its own delay.
@@ -1160,7 +1221,8 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   #co-main { --co-body-size: 17px; --co-h3: 20px; }
   .co-hero h1 { letter-spacing: -1px; }
   .co-hero__cta { justify-items: stretch; }
-  .co-hero__note { max-width: none; }
+  .co-pop-wrap { display: flex; }
+  .co-pop { max-width: none; }
   .co-btn { width: 100%; white-space: normal; padding-block: 14px; }
   /* On a phone the three chips wrap to two rows, so the card is too tall to
      overlap the page without covering its call: it steps down below it. */

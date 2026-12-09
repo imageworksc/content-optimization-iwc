@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@imageworks">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=29">
-<script src="js/script.js?v=29" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=30">
+<script src="js/script.js?v=30" defer></script>
 </head>
 <body>
 
@@ -46,8 +46,12 @@
         <p class="co-hero__lead">Professional website content writing that engages your audience, turns visitors into customers, and helps your business get found on <strong>Google, AI Search, and Maps.</strong></p>
         <div class="co-hero__cta">
           <a class="co-btn co-btn--solid" href="https://www.imageworkscreative.com/start-a-project">Get a Quote<svg class="co-icon" width="16" height="16" aria-hidden="true"><use href="#co-i-arrow"/></svg></a>
-          <a class="co-btn co-btn--outline" href="https://www.imageworkscreative.com/start-a-project">Request a Free Writing Sample</a>
-          <p class="co-hero__note">See how we would improve a portion of your existing website content before committing.</p>
+          <!-- The asterisk's note opens as a pop-up on hover or keyboard focus;
+               on touch screens it simply shows under the button -->
+          <span class="co-pop-wrap">
+            <a class="co-btn co-btn--outline" href="https://www.imageworkscreative.com/start-a-project" aria-describedby="co-sample-note"><span>Request a Free Writing Sample<sup class="co-ast" aria-hidden="true">*</sup></span></a>
+            <span class="co-pop" id="co-sample-note" role="tooltip">See how we would improve a portion of your existing website content before committing.</span>
+          </span>
         </div>
       </div>
 
