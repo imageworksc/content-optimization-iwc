@@ -76,9 +76,12 @@
 
   /* rhythm */
   --co-shell: 1180px;
-  --co-gutter: clamp(20px, 4vw, 40px);
-  --co-band-y: clamp(72px, 8vw, 112px);
-  --co-measure: 64ch;
+  --co-gutter: clamp(22px, 4vw, 40px);
+  --co-band-y: clamp(64px, 8vw, 108px);
+  --co-band-slim: clamp(52px, 6vw, 80px);
+  /* no line of copy runs past 60% of the content width (the shell minus its
+     gutters, about 660px on a desktop), as on We Make Websites Better */
+  --co-text-60: calc((min(100vw, var(--co-shell)) - 2 * var(--co-gutter)) * .6);
 
   /* type: every size the page uses is declared here once */
   --co-h1: clamp(36px, 4.4vw, 56px);
@@ -172,6 +175,11 @@ body:has(#co-main) { margin: 0; background: #fff; }
   margin-inline: auto;
   padding-inline: var(--co-gutter);
 }
+/* The reading sections sit in a centred 840px column, as on We Make Websites
+   Better; their copy is left-aligned and runs the column's full width
+   instead of the 60% measure. Sections with several columns keep the shell. */
+.co-wrap.co-wrap--read { max-width: calc(840px + 2 * var(--co-gutter)); }
+.co-wrap--read :is(.co-head, .co-lead) { max-width: none; }
 
 .co-band { padding-block: var(--co-band-y); background: var(--co-white); }
 .co-band--tint { background: var(--co-tint); }
@@ -188,7 +196,6 @@ body:has(#co-main) { margin: 0; background: #fff; }
 }
 .co-band--deep { background: var(--co-deep-band); }
 /* The difference band reads slimmer than the white sections around it */
-.co-band--deep { padding-block: clamp(56px, 6vw, 80px); }
 .co-band--cta { background: var(--co-cta-band); }
 .co-band--deep::before,
 .co-band--cta::before {
@@ -225,7 +232,7 @@ body:has(#co-main) { margin: 0; background: #fff; }
   margin-top: 18px;
   font-size: var(--co-body-size);
   line-height: 1.7;
-  max-width: var(--co-measure);
+  max-width: min(var(--co-text-60), 100%);
 }
 .co-lead + .co-lead { margin-top: 14px; }
 .co-band--deep .co-lead,
@@ -790,8 +797,6 @@ body:has(#co-main) { margin: 0; background: #fff; }
 
 /* ---------- process: Try Before You Buy's numbered line, each step a
    disclosure that opens like the FAQ ---------- */
-/* the whole section reads in a 720px column, centred */
-.co-how { max-width: calc(720px + 2 * var(--co-gutter)); }
 .co-line { position: relative; margin-top: clamp(36px, 4vw, 48px); }
 .co-line::before {
   content: '';
@@ -873,8 +878,7 @@ body:has(#co-main) { margin: 0; background: #fff; }
 .co-rule__text em { font-style: normal; color: var(--co-green-ink); }
 @media (min-width: 961px) { .co-rule__text em { display: block; } }
 /* the process band reads a little slimmer */
-#process,
-#pillars { padding-block: clamp(56px, 6vw, 80px); }
+.co-band--slim { padding-block: var(--co-band-slim); }
 
 /* ---------- pillars: three cards, the Custom Web Design recipe ----------
    White to cool white, the card shadow, 2px corners. Equal heights, the link
@@ -1009,7 +1013,7 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
    hairlines, the open one lifts into a card. The motion is Custom Web
    Design's: the height eases open, the answer settles in, one at a time.
    ========================================================================== */
-.co-faq { width: 100%; max-width: 860px; margin: clamp(36px, 4vw, 50px) auto 0; }
+.co-faq { width: 100%; margin: clamp(36px, 4vw, 50px) auto 0; }
 .co-faq__group {
   margin: 48px 0 14px;
   font-size: 24px;
@@ -1090,7 +1094,7 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   .co-line details[open]::details-content { block-size: auto; }
 }
 
-.co-faq-more { margin: 32px auto 0; max-width: 860px; text-align: center; font-size: 18px; line-height: 1.6; color: var(--co-ink); }
+.co-faq-more { margin: 32px auto 0; text-align: center; font-size: 18px; line-height: 1.6; color: var(--co-ink); }
 .co-in-link {
   color: var(--co-blue);
   font-weight: 700;
@@ -1118,6 +1122,8 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 }
 
 @media (max-width: 960px) {
+  /* stacked, every column is full width: the 60% measure would only cramp it */
+  #co-main .co-lead { max-width: none; }
   .co-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   #co-main .co-benefits li,
   #co-main .co-benefits li + li { padding-inline: 0 16px; border-left: 0; }
@@ -1168,16 +1174,13 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   .co-faq__body { padding: 0 18px 22px; }
 }
 
-/* the pen's path is measured on the full-size card; on a phone it is noise */
-@media (max-width: 480px) {
-}
-
-/* Above 2200px the layout scales up with zoom so it keeps its proportions on
-   QHD, 4K and 5K displays, as We Make Websites Better does. */
-@media (min-width: 2200px) { #co-main { zoom: 1.2; } }
-@media (min-width: 2800px) { #co-main { zoom: 1.5; } }
-@media (min-width: 3600px) { #co-main { zoom: 1.9; } }
-@media (min-width: 4800px) { #co-main { zoom: 2.6; } }
+/* Above 2200px the whole layout scales up with zoom, the site's header and
+   footer included, so it keeps its proportions on QHD, 4K (3840px) and 5K
+   (5120px) displays. Same steps as We Make Websites Better. */
+@media (min-width: 2200px) { html:has(#co-main) { zoom: 1.25; } }
+@media (min-width: 2800px) { html:has(#co-main) { zoom: 1.5; } }
+@media (min-width: 3400px) { html:has(#co-main) { zoom: 1.85; } }
+@media (min-width: 4400px) { html:has(#co-main) { zoom: 2.4; } }
 
 
 /* 9. Reduced motion: only the travel goes; colour and tint changes stay

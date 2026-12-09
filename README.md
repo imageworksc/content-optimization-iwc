@@ -35,7 +35,12 @@ JavaScript, or with reduced motion on, everything simply shows.
 - Element rules are scoped with `:where(.co-scope)`: no added specificity, and
   they never touch the site's header and footer.
 - Sizes are in px (the theme sets `html { font-size: 10px }`).
-- Above 2200px the page scales up with `zoom` for QHD, 4K and 5K.
+- Containers follow We Make Websites Better: a 1180px shell; the reading
+  sections (services, process, FAQ) in a centred 840px column
+  (`.co-wrap--read`); copy outside that column capped at 60% of the content
+  width on desktop; slim bands `clamp(52px, 6vw, 80px)`.
+- Above 2200px the whole layout scales up with `zoom` on `html` (1.25, 1.5,
+  1.85, 2.4 at 2200, 2800, 3400 and 4400px), as on We Make Websites Better.
 
 Bump the `?v=` on `styles.css` and `script.js` together whenever either changes.
 
