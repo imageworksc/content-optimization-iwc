@@ -1181,9 +1181,6 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 
 /* 8. Responsive and large screens
    ========================================================================== */
-@media (max-width: 1080px) {
-}
-
 @media (max-width: 960px) {
   /* stacked, every column is full width: the 60% measure would only cramp it */
   #co-main .co-lead { max-width: none; }
@@ -1220,7 +1217,7 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 @media (max-width: 600px) {
   #co-main { --co-body-size: 17px; --co-h3: 20px; }
   .co-hero h1 { letter-spacing: -1px; }
-  .co-hero__cta { justify-items: stretch; }
+  .co-hero__cta { justify-content: stretch; justify-items: stretch; }
   .co-pop-wrap { display: flex; }
   .co-pop { max-width: none; }
   .co-btn { width: 100%; white-space: normal; padding-block: 14px; }
