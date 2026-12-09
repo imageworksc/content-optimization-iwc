@@ -678,66 +678,74 @@ body:has(#co-main) { margin: 0; background: #fff; }
   .co-js .co-reveal .co-benefits li:nth-child(5) { transition-delay: .32s; }
 }
 
-/* ---------- what we offer: four services two by two ----------
-   The mark sits beside, the name on top and the description under it.
-   Hairlines only: on hover the item takes the blue tint and a green rule
-   wipes in along its foot, the mechanic the home gives its links. */
-.co-rows {
+/* ---------- what we offer: four quadrants under a hairline cross ----------
+   No boxes and no outer frame: one vertical and one horizontal hairline part
+   the four services. Each has its icon on top, the name, and the
+   description under the name. On hover the icon turns navy and a green rule
+   draws in under the name. */
+.co-quads {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(28px, 4vw, 56px);
   margin-top: clamp(36px, 4vw, 52px);
-  border-top: 2px solid var(--co-navy);
 }
-#co-main .co-row {
+.co-quad {
   position: relative;
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 8px 20px;
-  align-items: start;
-  align-content: start;
-  padding: clamp(24px, 2.6vw, 30px) clamp(0px, 1.2vw, 16px);
-  border-bottom: 1px solid var(--co-border);
-  transition: background-color .35s var(--co-ease);
+  padding: clamp(28px, 3vw, 40px) clamp(24px, 3.2vw, 44px);
 }
-.co-row::after {
+/* the cross: the left column draws the vertical, the top row the horizontal */
+#co-main .co-quad:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--co-border); }
+#co-main .co-quad:nth-child(even) { padding-right: 0; }
+#co-main .co-quad:nth-child(-n + 2) { padding-top: 8px; border-bottom: 1px solid var(--co-border); }
+#co-main .co-quad:nth-child(n + 3) { padding-bottom: 8px; }
+.co-quad__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--co-tint);
+  color: var(--co-blue);
+  transition: background-color .35s var(--co-ease), color .35s var(--co-ease), transform .35s var(--co-ease);
+}
+.co-quad:hover .co-quad__icon { background: var(--co-navy); color: #fff; transform: scale(1.08); }
+.co-quad__name {
+  position: relative;
+  display: inline-block;
+  margin-top: 20px;
+  padding-bottom: 8px;
+  font-size: var(--co-h3);
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.co-quad__name::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: 0;
   height: 2px;
   background: var(--co-green);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .45s var(--co-ease);
 }
-.co-row:hover { background: #f4f8fd; }
-.co-row:hover::after { transform: scaleX(1); }
-.co-row__name { display: contents; }
-.co-row__icon { grid-row: 1; }
-.co-row__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--co-tint);
-  color: var(--co-blue);
-  transition: background-color .35s var(--co-ease), color .35s var(--co-ease), transform .35s var(--co-ease);
+.co-quad:hover .co-quad__name::after { transform: scaleX(1); }
+#co-main .co-quad__text { margin-top: 6px; max-width: 40ch; font-size: var(--co-body-size); line-height: 1.7; color: var(--co-muted); }
+/* the four settle in one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .co-js .co-reveal .co-quad { opacity: 0; transform: translateY(12px); transition: opacity .55s var(--co-ease), transform .55s var(--co-ease); }
+  .co-js .co-reveal.is-in .co-quad { opacity: 1; transform: none; }
+  .co-js .co-reveal .co-quad:nth-child(2) { transition-delay: .08s; }
+  .co-js .co-reveal .co-quad:nth-child(3) { transition-delay: .16s; }
+  .co-js .co-reveal .co-quad:nth-child(4) { transition-delay: .24s; }
 }
-.co-row:hover .co-row__icon { background: var(--co-navy); color: #fff; transform: scale(1.08); }
-.co-row h3 { min-height: 48px; display: flex; align-items: center; font-size: var(--co-h3); line-height: 1.25; letter-spacing: -.015em; transition: transform .35s var(--co-ease); }
-.co-row:hover h3 { transform: translateX(4px); }
-.co-row__text { grid-column: 2; font-size: var(--co-body-size); line-height: 1.7; color: var(--co-muted); max-width: 62ch; }
 
 .co-offer-foot {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  margin-top: 36px;
+  margin-top: clamp(36px, 4vw, 48px);
 }
 .co-offer-foot__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .co-offer-foot__more { font-size: var(--co-body-size); font-weight: 600; color: var(--co-body); max-width: 62ch; }
@@ -1143,8 +1151,11 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
   #co-main .co-benefits li + li { flex-direction: row; align-items: center; padding: 14px 0; }
   #co-main .co-benefits li + li { border-top: 1px solid var(--co-on-dark-line); }
   .co-benefit__icon { width: 44px; height: 44px; }
-  .co-rows { grid-template-columns: minmax(0, 1fr); }
-  #co-main .co-row { padding-inline: 0; }
+  .co-quads { grid-template-columns: minmax(0, 1fr); }
+  #co-main .co-quad,
+  #co-main .co-quad:nth-child(n) { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--co-border); }
+  #co-main .co-quad:first-child { padding-top: 0; }
+  #co-main .co-quad:last-child { padding-bottom: 0; border-bottom: 0; }
   .co-facts { grid-template-columns: minmax(0, 1fr); }
   #co-main .co-facts li,
   #co-main .co-facts li + li { padding: 18px 0; padding-left: 0; border-left: 0; }
