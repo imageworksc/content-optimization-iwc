@@ -276,6 +276,11 @@ body:has(#co-main) { margin: 0; background: #fff; }
 .co-btn--ghost:focus { background: transparent; border-color: rgba(255, 255, 255, .4); color: #fff; }
 .co-btn--ghost:hover { background: rgba(255, 255, 255, .08); border-color: #fff; color: #fff; }
 
+/* outline, for the second call on a light ground */
+.co-btn--outline,
+.co-btn--outline:focus { background: transparent; border-color: var(--co-navy); color: var(--co-navy); }
+.co-btn--outline:hover { background: var(--co-navy); border-color: var(--co-navy); color: #fff; }
+
 .co-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 
 /* The underlined text link: navy on a green rule, as Try Before You Buy's
@@ -389,40 +394,21 @@ body:has(#co-main) { margin: 0; background: #fff; }
 }
 .co-hero__lead strong { font-weight: 700; color: var(--co-navy); }
 
+/* Two buttons, the outline one's note under it. On a desktop they sit side
+   by side; stacked layouts put the second under the first. */
 .co-hero__cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px 28px;
+  display: grid;
+  grid-template-columns: auto;
+  justify-content: start;
+  justify-items: start;
+  gap: 12px 14px;
   margin-top: 8px;
 }
-
-/* On a desktop the second call sits beside the button, its title level
-   with the button's label; stacked layouts keep it underneath. */
+.co-hero__note { max-width: 36ch; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--co-muted); }
 @media (min-width: 961px) {
-  .co-hero__cta { flex-wrap: nowrap; align-items: flex-start; }
-  .co-hero__cta .co-btn { flex: none; }
-  .co-sample { flex: 1 1 auto; min-width: 0; padding-top: 14px; }
+  .co-hero__cta { grid-template-columns: auto auto; }
+  .co-hero__note { grid-column: 2; }
 }
-
-/* the second call: a titled link with a note under it */
-.co-sample {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-width: 36ch;
-  color: var(--co-navy);
-  text-decoration: none;
-  border-radius: var(--co-r);
-}
-.co-sample:hover,
-.co-sample:focus { color: var(--co-navy); text-decoration: none; }
-.co-sample__title { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; line-height: 1.3; }
-.co-sample__t { padding-bottom: 2px; border-bottom: 2px solid var(--co-green); transition: color .2s var(--co-ease), border-color .2s var(--co-ease); }
-.co-sample__title .co-icon { color: var(--co-green-ink); transition: transform .25s var(--co-ease); }
-.co-sample__note { font-size: var(--co-small); line-height: 1.5; font-weight: 500; color: var(--co-muted); }
-.co-sample:hover .co-sample__t { color: var(--co-blue); border-bottom-color: var(--co-blue); }
-.co-sample:hover .co-icon { transform: translateX(4px); }
 
 /* Staged entrance, the home's: each block lifts in on its own delay.
    Pure CSS, not gated on the script: a deferred script would add its class
@@ -1173,9 +1159,9 @@ a.co-pillar:hover .co-pillar__more .co-icon { transform: translateX(4px); }
 @media (max-width: 600px) {
   #co-main { --co-body-size: 17px; --co-h3: 20px; }
   .co-hero h1 { letter-spacing: -1px; }
-  .co-hero__cta { flex-direction: column; align-items: stretch; }
+  .co-hero__cta { justify-items: stretch; }
+  .co-hero__note { max-width: none; }
   .co-btn { width: 100%; white-space: normal; padding-block: 14px; }
-  .co-sample { max-width: none; }
   /* On a phone the three chips wrap to two rows, so the card is too tall to
      overlap the page without covering its call: it steps down below it. */
   .co-art { padding-bottom: 0; }
